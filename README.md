@@ -17,38 +17,32 @@
 
 ## 📲 Uygulamayı Hemen Aç (Expo Go)
 
-> Telefonuna **Expo Go** uygulamasını yükle:
+> Telefonuna **Expo Go** uygulamasını yükle, ardından aşağıdaki butona bas:
 
 <p align="center">
-  <a href="https://apps.apple.com/app/expo-go/id982107779">
-    <img src="https://img.shields.io/badge/App%20Store'dan%20İndir-000000?style=for-the-badge&logo=apple&logoColor=white" />
-  </a>
-  &nbsp;
-  <a href="https://play.google.com/store/apps/details?id=host.exp.exponent">
-    <img src="https://img.shields.io/badge/Google%20Play'den%20İndir-414141?style=for-the-badge&logo=googleplay&logoColor=white" />
+  <a href="exp://u.expo.dev/398b6916-9665-4b44-b451-73cc387be179?channel=main">
+    <img src="https://img.shields.io/badge/📱%20Expo%20Go'da%20Aç-000020?style=for-the-badge&logo=expo&logoColor=white" />
   </a>
 </p>
 
-### 🔗 EAS Update ile Yayınlama
-
-Uygulamayı herkese açık hale getirmek için:
-
-```bash
-# 1. EAS CLI'ı yükle
-npm install -g eas-cli
-
-# 2. Expo hesabınla giriş yap
-eas login
-
-# 3. EAS'i yapılandır (ilk seferinde)
-eas update:configure
-
-# 4. Uygulamayı yayınla
-eas update --branch main --message "İlk yayın"
+**Expo Go linki:**
+```
+exp://u.expo.dev/398b6916-9665-4b44-b451-73cc387be179?channel=main
 ```
 
-> Yayınlandıktan sonra `exp://u.expo.dev/[PROJECT_ID]?channel=main` formatında bir bağlantı oluşur.  
-> Bu bağlantıyı Expo Go uygulamasından açabilir veya QR koda çevirebilirsin.
+> Expo Go uygulamasında: **"Enter URL manually"** → yukarıdaki linki yapıştır → Uygulama açılır! 🎉
+
+Expo Go'yu indirmek için:
+
+<p align="center">
+  <a href="https://apps.apple.com/app/expo-go/id982107779">
+    <img src="https://img.shields.io/badge/App%20Store-000000?style=for-the-badge&logo=apple&logoColor=white" />
+  </a>
+  &nbsp;
+  <a href="https://play.google.com/store/apps/details?id=host.exp.exponent">
+    <img src="https://img.shields.io/badge/Google%20Play-414141?style=for-the-badge&logo=googleplay&logoColor=white" />
+  </a>
+</p>
 
 ### 💻 Yerel Ağda Hızlı Test
 
@@ -59,6 +53,7 @@ npx expo start
 # Farklı ağlarda / Hotspot kullanıyorsan
 npx expo start --tunnel
 ```
+
 
 ---
 
