@@ -122,7 +122,7 @@ export const FORM_ITEMS = [
     {
         id: 'blood_sugar',
         title: 'Kan Şekeri İzlem',
-        iconName: 'drop',
+        iconName: 'water',
         screen: 'BloodSugar',
         color: '#EF476F',
     },

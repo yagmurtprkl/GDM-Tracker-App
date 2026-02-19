@@ -12,22 +12,24 @@ import GoalsScreen from '../screens/GoalsScreen';
 import BloodSugarScreen from '../screens/BloodSugarScreen';
 import ActivityScreen from '../screens/ActivityScreen';
 import NutritionScreen from '../screens/NutritionScreen';
-
-import PlaceholderScreen from '../screens/PlaceholderScreen';
+import EducationScreen from '../screens/EducationScreen';
+import NotificationsScreen from '../screens/NotificationsScreen';
+import FAQScreen from '../screens/FAQScreen';
+import SurveyScreen from '../screens/SurveyScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
+const HEADER_OPTIONS = {
+    headerStyle: { backgroundColor: COLORS.primary },
+    headerTintColor: COLORS.white,
+    headerTitleStyle: { fontWeight: 'bold' },
+};
+
 // Stack for Forms Tab
 const FormsStack = () => {
     return (
-        <Stack.Navigator
-            screenOptions={{
-                headerStyle: { backgroundColor: COLORS.primary },
-                headerTintColor: COLORS.white,
-                headerTitleStyle: { fontWeight: 'bold' },
-            }}
-        >
+        <Stack.Navigator screenOptions={HEADER_OPTIONS}>
             <Stack.Screen name="FormsMain" component={FormsScreen} options={{ title: 'Formlar' }} />
             <Stack.Screen name="BloodSugar" component={BloodSugarScreen} options={{ title: 'Kan Şekeri İzlem' }} />
             <Stack.Screen name="Activity" component={ActivityScreen} options={{ title: 'Fiziksel Aktivite' }} />
@@ -36,20 +38,36 @@ const FormsStack = () => {
     );
 };
 
-// Stack for Home Tab (because Dashboard might navigate to other things)
+// Stack for Home Tab
 const HomeStack = () => {
     return (
-        <Stack.Navigator
-            screenOptions={{
-                headerShown: false, // Dashboard has its own custom header
-            }}
-        >
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Dashboard" component={DashboardScreen} />
-            <Stack.Screen name="EducationScreen" component={PlaceholderScreen} initialParams={{ title: 'Eğitimler' }} options={{ headerShown: true, title: 'Eğitimler' }} />
-            <Stack.Screen name="FAQScreen" component={PlaceholderScreen} initialParams={{ title: 'Sıkça Sorulan Sorular' }} options={{ headerShown: true, title: 'SSS' }} />
-            <Stack.Screen name="NotificationsScreen" component={PlaceholderScreen} initialParams={{ title: 'Bildirimler' }} options={{ headerShown: true, title: 'Bildirimler' }} />
-            <Stack.Screen name="SurveyScreen" component={PlaceholderScreen} initialParams={{ title: 'Anket' }} options={{ headerShown: true, title: 'Anket' }} />
-            <Stack.Screen name="WhatsappScreen" component={PlaceholderScreen} initialParams={{ title: 'Whatsapp Acil' }} options={{ headerShown: true, title: 'Acil' }} />
+            <Stack.Screen
+                name="EducationScreen"
+                component={EducationScreen}
+                options={{ ...HEADER_OPTIONS, headerShown: true, title: 'Eğitimler' }}
+            />
+            <Stack.Screen
+                name="FAQScreen"
+                component={FAQScreen}
+                options={{ ...HEADER_OPTIONS, headerShown: true, title: 'SSS' }}
+            />
+            <Stack.Screen
+                name="NotificationsScreen"
+                component={NotificationsScreen}
+                options={{ ...HEADER_OPTIONS, headerShown: true, title: 'Bildirimler' }}
+            />
+            <Stack.Screen
+                name="SurveyScreen"
+                component={SurveyScreen}
+                options={{ ...HEADER_OPTIONS, headerShown: true, title: 'Anket' }}
+            />
+            <Stack.Screen
+                name="WhatsappScreen"
+                component={NotificationsScreen} // Placeholder until WhatsApp screen is done
+                options={{ ...HEADER_OPTIONS, headerShown: true, title: 'Whatsapp Acil' }}
+            />
         </Stack.Navigator>
     );
 };
@@ -62,7 +80,6 @@ const AppNavigator = () => {
                     headerShown: false,
                     tabBarIcon: ({ focused, color, size }) => {
                         let iconName;
-
                         if (route.name === 'Anasayfa') {
                             iconName = focused ? 'home' : 'home-outline';
                         } else if (route.name === 'Formlar') {
@@ -70,7 +87,6 @@ const AppNavigator = () => {
                         } else if (route.name === 'Günlük Hedefler') {
                             iconName = focused ? 'target' : 'bullseye-arrow';
                         }
-
                         return <MaterialCommunityIcons name={iconName} size={size} color={color} />;
                     },
                     tabBarActiveTintColor: COLORS.primary,
@@ -84,12 +100,14 @@ const AppNavigator = () => {
             >
                 <Tab.Screen name="Anasayfa" component={HomeStack} />
                 <Tab.Screen name="Formlar" component={FormsStack} />
-                <Tab.Screen name="Günlük Hedefler" component={GoalsScreen} options={{
-                    headerStyle: { backgroundColor: COLORS.primary },
-                    headerTintColor: COLORS.white,
-                    headerTitleStyle: { fontWeight: 'bold' },
-                    headerShown: true
-                }} />
+                <Tab.Screen
+                    name="Günlük Hedefler"
+                    component={GoalsScreen}
+                    options={{
+                        ...HEADER_OPTIONS,
+                        headerShown: true,
+                    }}
+                />
             </Tab.Navigator>
         </NavigationContainer>
     );

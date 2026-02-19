@@ -1,13 +1,25 @@
 import React from 'react';
-import { View, Text, StyleSheet, FlatList, ScrollView, ImageBackground, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, FlatList, ScrollView, ImageBackground } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, SHADOWS, SIZES } from '../constants/theme';
 import { MENU_ITEMS } from '../constants/mockData';
 import GridItem from '../components/GridItem';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 const DashboardScreen = ({ navigation }) => {
+    // Tab screens need getParent().navigate, stack screens use navigate directly
+    const TAB_SCREENS = ['Formlar', 'Günlük Hedefler'];
+
+    const handleNavigate = (screen) => {
+        if (TAB_SCREENS.includes(screen)) {
+            navigation.getParent()?.navigate(screen);
+        } else {
+            navigation.navigate(screen);
+        }
+    };
+
     const renderItem = ({ item }) => (
-        <GridItem item={item} navigate={navigation.navigate} />
+        <GridItem item={item} navigate={handleNavigate} />
     );
 
     return (
