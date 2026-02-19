@@ -17,16 +17,48 @@
 
 ## 📲 Uygulamayı Hemen Aç (Expo Go)
 
-> Telefonuna **Expo Go** uygulamasını yükle ve aşağıdaki bağlantıya tıkla:
+> Telefonuna **Expo Go** uygulamasını yükle:
 
 <p align="center">
-  <a href="exp://exp.host/@yagmurtprkl/gdm-tracker">
-    <img src="https://img.shields.io/badge/Expo%20Go'da%20Aç-%23000020?style=for-the-badge&logo=expo&logoColor=white" />
+  <a href="https://apps.apple.com/app/expo-go/id982107779">
+    <img src="https://img.shields.io/badge/App%20Store'dan%20İndir-000000?style=for-the-badge&logo=apple&logoColor=white" />
+  </a>
+  &nbsp;
+  <a href="https://play.google.com/store/apps/details?id=host.exp.exponent">
+    <img src="https://img.shields.io/badge/Google%20Play'den%20İndir-414141?style=for-the-badge&logo=googleplay&logoColor=white" />
   </a>
 </p>
 
-> **Not:** Bu bağlantının çalışması için `npx expo publish` komutuyla uygulamanın yayınlanmış olması gerekir.  
-> **Yerel ağda test:** Bilgisayar ve telefon aynı Wi-Fi'dadaysa `npx expo start` komutunu çalıştırıp QR kodu tarayabilirsin.
+### 🔗 EAS Update ile Yayınlama
+
+Uygulamayı herkese açık hale getirmek için:
+
+```bash
+# 1. EAS CLI'ı yükle
+npm install -g eas-cli
+
+# 2. Expo hesabınla giriş yap
+eas login
+
+# 3. EAS'i yapılandır (ilk seferinde)
+eas update:configure
+
+# 4. Uygulamayı yayınla
+eas update --branch main --message "İlk yayın"
+```
+
+> Yayınlandıktan sonra `exp://u.expo.dev/[PROJECT_ID]?channel=main` formatında bir bağlantı oluşur.  
+> Bu bağlantıyı Expo Go uygulamasından açabilir veya QR koda çevirebilirsin.
+
+### 💻 Yerel Ağda Hızlı Test
+
+```bash
+# Bilgisayar ve telefon aynı Wi-Fi'da olmalı
+npx expo start
+
+# Farklı ağlarda / Hotspot kullanıyorsan
+npx expo start --tunnel
+```
 
 ---
 
